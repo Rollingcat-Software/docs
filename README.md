@@ -99,7 +99,7 @@
 ### 7️⃣ [Project Status](07-status/)
 **Current project status and roadmaps**
 - [07-status/README.md](07-status/README.md) - ⭐ **Authoritative project status**
-- Design specs, ADRs, and diagram sources are archived in [archive/2026-04-16/](archive/2026-04-16/)
+- Architecture decisions live in [adr/](adr/) and diagram sources in [diagrams/](diagrams/); older design specs were removed and remain in git history
 
 ### 8️⃣ [Website & Marketing](08-website/)
 **Landing website documentation for fivucsas.com**
@@ -279,8 +279,7 @@ This documentation follows professional software engineering principles:
 - **SOLID Principles** - Separation of concerns, single responsibility
 - **Automation** - API docs auto-generated from code (always accurate, zero maintenance)
 
-See design documentation:
-- [Professional Design](archive/2026-04-16/DOCS_MODULE_PROFESSIONAL_DESIGN.md)
+See design documentation: [adr/](adr/) and [02-architecture/](02-architecture/).
 
 ---
 
