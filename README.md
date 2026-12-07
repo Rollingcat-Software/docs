@@ -6,6 +6,8 @@
 
 **Project Status:** Production-deployed (core platform live) | **University:** Marmara University | **Department:** Computer Engineering
 
+**Documentation site:** [docs.fivucsas.com](https://docs.fivucsas.com)
+
 ---
 
 ## 🚀 Quick Start
@@ -14,7 +16,7 @@
 |-------------|----------|
 | **Get started quickly** | [Getting Started](01-getting-started/GETTING_STARTED.md) |
 | **Run the applications** | [Running Apps](01-getting-started/RUNNING_APPS.md) |
-| **Explore the API** | [Backend API](http://localhost:8080/swagger-ui.html) · [Biometric Service](http://localhost:8001/docs) |
+| **Explore the API** | [Backend API (local only)](http://localhost:8080/swagger-ui.html) · [Biometric Service (local only)](http://localhost:8001/docs) |
 | **Understand architecture** | [Architecture Analysis](02-architecture/ARCHITECTURE_ANALYSIS.md) |
 | **Start developing** | [Developer Guide (CLAUDE.md)](03-development/CLAUDE.md) ⭐ |
 | **Run tests** | [Testing Guide](05-testing/TESTING_GUIDE.md) |
@@ -66,15 +68,17 @@
 ### 4️⃣ [API Documentation](04-api/)
 **Interactive API documentation (auto-generated from code)**
 
+**Local only:** the links in this section point to services running on localhost, not to public deployments.
+
 #### Backend API (Spring Boot)
-- **Swagger UI:** [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html) ⭐
-- **OpenAPI JSON:** [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs)
-- **OpenAPI YAML:** [http://localhost:8080/v3/api-docs.yaml](http://localhost:8080/v3/api-docs.yaml)
+- **Swagger UI (local only):** [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html) ⭐
+- **OpenAPI JSON (local only):** [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs)
+- **OpenAPI YAML (local only):** [http://localhost:8080/v3/api-docs.yaml](http://localhost:8080/v3/api-docs.yaml)
 
 #### Biometric Service (FastAPI)
-- **Interactive Docs:** [http://localhost:8001/docs](http://localhost:8001/docs) ⭐
-- **ReDoc:** [http://localhost:8001/redoc](http://localhost:8001/redoc)
-- **OpenAPI JSON:** [http://localhost:8001/openapi.json](http://localhost:8001/openapi.json)
+- **Interactive Docs (local only):** [http://localhost:8001/docs](http://localhost:8001/docs) ⭐
+- **ReDoc (local only):** [http://localhost:8001/redoc](http://localhost:8001/redoc)
+- **OpenAPI JSON (local only):** [http://localhost:8001/openapi.json](http://localhost:8001/openapi.json)
 
 #### Reference Documentation
 - [Backend SpringDoc Setup](04-api/backend-api/SPRINGDOC_SETUP.md) - SpringDoc OpenAPI implementation
@@ -95,7 +99,7 @@
 ### 7️⃣ [Project Status](07-status/)
 **Current project status and roadmaps**
 - [07-status/README.md](07-status/README.md) - ⭐ **Authoritative project status**
-- Design specs, ADRs, and diagram sources are archived in [archive/2026-04-16/](archive/2026-04-16/)
+- Architecture decisions live in [adr/](adr/) and diagram sources in [diagrams/](diagrams/); older design specs were removed and remain in git history
 
 ### 8️⃣ [Website & Marketing](08-website/)
 **Landing website documentation for fivucsas.com**
@@ -152,9 +156,9 @@
 
 | Component | Technology | Status | Documentation |
 |-----------|-----------|--------|---------------|
-| **Biometric Processor** | FastAPI (Python 3.11) | ✅ 100% | [FastAPI Docs](http://localhost:8001/docs) |
+| **Biometric Processor** | FastAPI (Python 3.11) | ✅ 100% | [FastAPI Docs (local only)](http://localhost:8001/docs) |
 | **Demo GUI** | Next.js 14, TypeScript | ✅ 100% | Embedded in Biometric Processor |
-| **Identity Core API** | Spring Boot 3.2 (Java 21) | ⚠️ 90% | [Swagger UI](http://localhost:8080/swagger-ui.html) |
+| **Identity Core API** | Spring Boot 3.2 (Java 21) | ✅ In production (api.fivucsas.com) | [Swagger UI (local only)](http://localhost:8080/swagger-ui.html) |
 | **Web Admin Dashboard** | React 18, Material-UI | ✅ 100% | [web-app submodule](https://github.com/Rollingcat-Software/web-app) |
 | **Mobile/Desktop** | Kotlin Multiplatform | ⚠️ 60% (UI) | [KMP Guide](03-development/KOTLIN_MULTIPLATFORM_GUIDE.md) |
 | **NFC Reader** | Kotlin, Jetpack Compose | ✅ 85% | [practice-and-test](https://github.com/Rollingcat-Software/practice-and-test) |
@@ -174,8 +178,8 @@ roadmap/flag-off (see "Known limitations" below).
 ```
 Biometric Processor API:  ████████████████████ 100% ✅ Deployed (face/voice/liveness)
 Web Admin Dashboard:      ████████████████████ 100% ✅ React 18, Material-UI, deployed
-Identity Core API:        ████████████████████ 100% ✅ Deployed — 10 auth methods, OAuth/OIDC, MFA
-Database Schema:          ████████████████████ 100% ✅ PostgreSQL 17 + pgvector, 79 Flyway migrations
+Identity Core API:        ✅ In production (api.fivucsas.com)
+Database Schema:          ████████████████████ 100% ✅ PostgreSQL 16 + pgvector, Flyway migrations
 Hosted login + SDK:       ████████████████████ 100% ✅ verify.fivucsas.com + CDN SDK
 NFC Reader (mobile):      █████████████████░░░  85% ✅ Serial/UID + ICAO 9303 BAC; chip passive-auth WIP
 Mobile (Android):         ██████████████████░░  90% ✅ Android app (all 10 methods); iOS host app = roadmap
@@ -246,8 +250,8 @@ cd client-apps && ./gradlew :shared:test
 3. [Architecture Overview](02-architecture/ARCHITECTURE_ANALYSIS.md)
 
 **For API Integration:**
-1. [Backend API Docs](http://localhost:8080/swagger-ui.html)
-2. [Biometric Service Docs](http://localhost:8001/docs)
+1. [Backend API Docs (local only)](http://localhost:8080/swagger-ui.html)
+2. [Biometric Service Docs (local only)](http://localhost:8001/docs)
 3. [API Integration Quickstart](01-getting-started/API_INTEGRATION_QUICKSTART.md)
 
 **For Testing:**
@@ -275,11 +279,10 @@ This documentation follows professional software engineering principles:
 - **SOLID Principles** - Separation of concerns, single responsibility
 - **Automation** - API docs auto-generated from code (always accurate, zero maintenance)
 
-See design documentation:
-- [Professional Design](archive/2026-04-16/DOCS_MODULE_PROFESSIONAL_DESIGN.md)
+See design documentation: [adr/](adr/) and [02-architecture/](02-architecture/).
 
 ---
 
-**Documentation Last Updated:** 2026-06-11
+**Documentation Last Updated:** 2026-11-28
 **Documentation Version:** 2.4 (Added Multi-Modal Authentication Module)
 **Project Version:** 1.0.0-SNAPSHOT
